@@ -1,0 +1,10 @@
+<div class="container-fluid text-center">
+<h1 class="fa-solid p-5"><%=@course.name%></h1>
+<br><br>
+<h3 class="fa-solid p-3">Modifica Lezione:</h3>
+<%= render "lesson", course: @course %>
+<br>
+<%= link_to "Back", course_path(@course), class: "btn btn-dark"%>
+<br><br>
+<%= button_to "Delete Lesson", delete_lesson_path(@course, @lesson), method: :delete, class: "btn btn-danger"%>
+</div>

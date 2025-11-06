@@ -1,0 +1,19 @@
+<h2>Nuova recensione per <%= @course.name %></h2>
+
+<%= form_with(model: [@course, @review], local: true) do |form| %>
+  <% if @review.errors.any? %>
+    <ul>
+      <% @review.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form.label :rating %>
+  <%= form.number_field :rating, in: 1..5 %>
+
+  <%= form.label :comment %>
+  <%= form.text_area :comment %>
+
+  <%= form.submit "Invia recensione" %>
+<% end %>

@@ -1,0 +1,20 @@
+
+<%= form_for [@course, @lesson] do |form| %>
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true%>
+    <%= form.label :content%>
+    <%= form.file_field :content%>
+    <br><br>
+    <% if @lesson.content.attached? %>
+      <p>File attualmente caricato: <%= @lesson.content.filename %></p>
+    <% else %>
+      <p>Nessun file caricato al momento.</p>
+    <% end %>
+    <div class="mt-3">
+      <%= form.submit "Go", class: "btn btn-primary" %>
+    </div>
+<% end %>
+
+    
+
+

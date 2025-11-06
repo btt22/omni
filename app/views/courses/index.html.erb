@@ -1,0 +1,25 @@
+<div class="container-fluid text-center">
+  <h3 class="fa-solid p-3">Seleziona un Corso</h3>
+  <br>
+
+  <ul class="list-unstyled">
+    <% @courses.each do |course| %>
+      <li class="mb-3">
+        <%= link_to course.name, course, class: 'fa-solid fa-pencil text-dark me-2 text-decoration-none', style: 'text-decoration: underline;' %>
+
+        <% if course.respond_to?(:average_rating) && course.average_rating.present? %>
+          <span class="text-warning">
+            <%= number_with_precision(course.average_rating, precision: 1) %>
+            <i class="fa-solid fa-star"></i>
+          </span>
+        <% else %>
+          <span class="text-muted">(nessuna recensione)</span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if current_user.educator? %>
+    <%= link_to "Insert Course", new_course_path, class: "btn btn-primary mt-3" %>
+  <% end %>
+</div>

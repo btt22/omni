@@ -1,0 +1,5 @@
+<% if lesson.content.attached? %>
+    <%= link_to lesson.content.filename , url_for(lesson.content), class:"fa-circle-down fa-solid text-dark" %>
+<% else %>
+    <a class="fa-solid fa-circle-down text-dark">Nessuna Lezione Inserita</a>
+<% end %>

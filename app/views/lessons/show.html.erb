@@ -1,0 +1,21 @@
+
+<% @lessons.each do |lesson|%>
+<div class="text-justify">
+<li>
+  
+    <% if current_user&.educator? %>
+      <a class="fa-solid text-dark"> <%= lesson.title%> </a> ---
+      <%= render "lessons/attachment", lesson: lesson %> ---
+      <%= link_to "Update Lesson", edit_course_lesson_path(@course, lesson), class: "btn btn-success"%>
+      <br>
+    <% else %>
+      <a class="fa-solid text-dark"> <%= lesson.title%> </a> ---
+      <%= render "lessons/attachment", lesson: lesson %>
+      <br>
+    <% end %>
+  
+</li>
+</div>   
+<% end %>
+
+

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nome: MyString
+  contenuto: 
+  descrizione: MyText
+  corso: one
+
+two:
+  nome: MyString
+  contenuto: 
+  descrizione: MyText
+  corso: two

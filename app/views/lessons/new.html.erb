@@ -1,0 +1,8 @@
+<div class="container-fluid text-center">
+<h1 class="fa-solid p-5"><%=@course.name%></h1>
+<br><br>
+<h3 class="fa-solid p-3">Aggiungi una Lezione:</h3>
+<%= render "lesson", course: @course %>
+<br>
+<%= link_to "Back", course_path(@course), class: "btn btn-dark"%>
+</div>

@@ -1,0 +1,54 @@
+<div style="max-height: 600px; overflow-y: auto; padding: 2rem; ">
+  <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+
+
+    <%= form_with model: @user, url: sign_up_path, local: true do |form| %>
+
+      <div style="margin-bottom: 1rem;">
+        <%= form.label :email, "Email", style: "display: block; margin-bottom: 0.5rem;" %>
+        <%= form.email_field :email, required: true, style: "width: 100%; padding: 0.5rem;" %>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <%= form.label :password, "Password", style: "display: block; margin-bottom: 0.5rem;" %>
+        <%= form.password_field :password, required: true, style: "width: 100%; padding: 0.5rem;" %>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <%= form.label :password_confirmation, "Conferma Password", style: "display: block; margin-bottom: 0.5rem;" %>
+        <%= form.password_field :password_confirmation, required: true, style: "width: 100%; padding: 0.5rem;" %>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <%= form.label :admin_password, "Admin Password (opzionale)", style: "display: block; margin-bottom: 0.5rem;" %>
+        <%= form.password_field :admin_password, id: "user_admin_password", style: "width: 100%; padding: 0.5rem;", data: { secret_password: ENV['SUPERUSER_SIGNUP_PASSWORD'] } %>
+      </div>
+
+      <% if @show_role_field %>
+        <div id="role_field" style="margin-bottom: 1rem; display: none;">
+          <%= form.label :role, "Ruolo", style: "display: block; margin-bottom: 0.5rem;" %>
+          <%= form.select :role, [['Studente', 'student'], ['Educatore', 'educator'], ['Superuser', 'superuser']], {}, style: "width: 100%; padding: 0.5rem;" %>
+        </div>
+      <% end %>
+
+      <%= form.submit "Registrati", style: "margin-top: 1rem; padding: 0.5rem 1rem; background-color: #007bff; color: white; border: none; border-radius: 4px;" %>
+    <% end %>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const adminInput = document.getElementById("user_admin_password");
+    const roleField = document.getElementById("role_field");
+    const SECRET_PASSWORD = "<%= ENV['SUPERUSER_SIGNUP_PASSWORD'] %>";
+
+    adminInput.addEventListener("input", function() {
+      if (adminInput.value === SECRET_PASSWORD) {
+        roleField.style.display = "block";
+      } else {
+        roleField.style.display = "none";
+      }
+    });
+  });
+</script>

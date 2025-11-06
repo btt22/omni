@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>e-Learning LAM</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="custom-bg" style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div class="overlay" style="flex: 1;">
+      <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-3">
+          <div class="container-fluid">
+            <% if user_signed_in? %>
+              <%= link_to "My Account", account_path, class: "fa-solid fa-circle-user me-3" %>
+              <%= link_to "Accedi ai Corsi", courses_path, class: "fa-solid fa-user-tie me-3" %>
+              <% if current_user&.superuser? %>
+                <%= link_to "Pannello Admin", admin_users_path, class: "fa-solid fa-circle-user me-3" %>
+              <% end %>
+              <div class="ms-auto">
+                <%= link_to "Home", root_path, class: "fa-solid fa-house me-3" %>
+                <%= button_to "Logout", logout_path, method: :delete, class: "fa-solid fa-door-open btn btn-link text-light" %>
+              </div>
+            <% else %>
+              <%= link_to "Login", login_path, class: "fa-solid fa-right-to-bracket me-3" %>
+              <%= link_to "Sign Up", sign_up_path, class: "fa-solid fa-registered me-3" %>
+              <%= link_to "Confirm E-Mail", new_confirmation_path, class: "me-3" %>
+              <%= link_to "Forgot my password", new_password_path, class: "me-3" %>
+              <%= button_to "/auth/google_oauth2", method: :post, data: { turbo: false }, class: "btn btn-primary me-2" do %>
+                <i class="fab fa-google"></i> Sign In with Google
+              <% end %>
+              <%= button_to "/auth/github", method: :post, class: "btn btn-secondary me-2" do %>
+                <i class="fab fa-github"></i> Sign In with GitHub
+              <% end %>
+              <%= link_to "Home", root_path, class: "fa-solid fa-house me-3" %>
+            <% end %>
+          </div>
+        </nav>
+      </header>
+
+      <main class="container py-4">
+        <% flash.each do |type, message| %>
+          <div class="alert <%= type == "alert" ? "alert-danger" : "alert-success" %> text-center" style="position: sticky; top: 0; z-index: 1000;">
+            <%= message %>
+          </div>
+        <% end %>
+
+        <%= yield %>
+      </main>
+    </div>
+
+    <footer class="bg-dark text-light text-center p-2">
+      <p>&copy; <%= Time.now.year %> Il Tuo Sito. Tutti i diritti riservati.</p>
+    </footer>
+  </body>
+</html>

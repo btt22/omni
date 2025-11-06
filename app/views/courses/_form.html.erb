@@ -1,0 +1,24 @@
+<%= form_with model: course do |form| %>
+<div class='container-fluid text-center'>
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name, required: true%>
+    <% course.errors.full_messages_for(:name).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :description %><br>
+    <%= form.text_area :description, required: true%><br>
+    <% course.errors.full_messages_for(:body).each do |message| %>
+      <div><%= message %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <br>
+    <%= form.submit "Go", class:"btn btn-primary p-2" %>
+    <%= link_to "Back", courses_path, class: "btn btn-dark p-2"%>
+  </div>
+<% end %>

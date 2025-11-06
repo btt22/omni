@@ -1,0 +1,10 @@
+<h3>Modifica la tua recensione</h3>
+<%= form_with(model: [@course, @review], local: true) do |form| %>
+  <%= form.label :rating %>
+  <%= form.number_field :rating, in: 1..5 %>
+
+  <%= form.label :comment %>
+  <%= form.text_area :comment %>
+
+  <%= form.submit "Aggiorna recensione" %>
+<% end %>

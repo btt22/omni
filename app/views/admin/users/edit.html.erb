@@ -1,0 +1,29 @@
+<h1>Modifica Utente</h1>
+
+<%= form_with model: [:admin, @user], local: true do |f| %>
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password, placeholder: "Lascia vuoto per non cambiare" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %><br>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= f.label :role %><br>
+    <%= f.select :role, User.roles.keys.map { |r| [r.titleize, r] } %>
+  </div>
+
+  <div>
+    <%= f.submit "Aggiorna Utente" %>
+  </div>
+<% end %>
+
+<%= link_to "← Torna alla lista", admin_users_path %>

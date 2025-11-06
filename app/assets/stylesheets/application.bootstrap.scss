@@ -1,0 +1,24 @@
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+@import "font-awesome";
+
+.custom-bg {
+    background-image: url('sfondo4.jpg'); 
+    background-size: 100% 100%; 
+    background-repeat: no-repeat;  
+    background-attachment: fixed;
+    width: auto;
+    height: auto;
+    overflow-y: auto;
+ }
+ 
+ .overlay {
+   background-color: rgba(255, 255, 255, 0.2); /* Overlay bianco semitrasparente */
+   position: fixed;
+   top: 0;
+   right: 0;
+   bottom: 0;
+   left: 0;
+   z-index: 1; /* Assicura che l'overlay sia sopra il contenuto sottostante */
+ }
+ 
